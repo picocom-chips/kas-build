@@ -40,6 +40,8 @@ DST_DEB_DIR="$HOME/www/${TARGET}/deb/"
 
 SRC_IMG_DIR="$(pwd)/build/tmp/deploy/images/${TARGET}/"
 DST_IMG_DIR="$HOME/www/${TARGET}/images/${CURRENT_DATE}/"
+RELEASE_NOTES="$PWD/docs/RELEASE-NOTES-${TARGET^^}.md"
+DST_TARGET_DIR="$HOME/www/${TARGET}"
 
 # Path validation safety check
 if [ ! -d "$SRC_DEB_DIR" ] || [ ! -d "$SRC_IMG_DIR" ]; then
@@ -88,6 +90,14 @@ rsync -avzL \
     --include="kernel-fsl-ls1046a-${SHORT_NAME}-sdk.itb" \
     --exclude="*" \
     "$SRC_IMG_DIR" "$DST_IMG_DIR"
+
+# =========================================================
+# Optional: Sync board-specific release notes
+# =========================================================
+if [ -f "$RELEASE_NOTES" ]; then
+    echo ">>> Copying release notes..."
+    cp "$RELEASE_NOTES" "$DST_TARGET_DIR/"
+fi
 
 echo "========================================="
 echo "All sync tasks completed successfully!"
