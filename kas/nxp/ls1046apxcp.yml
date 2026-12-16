@@ -8,7 +8,7 @@ local_conf_header:
     IMAGE_INSTALL:append:pn-pico-sdk-ls1046a = " cryptodev-linux \
       cryptodev-module libgpiod libgpiod-tools util-linux-ipcs glibc-utils \
       gdb pcsc-lite openssl pcsc-tools net-tools phytool alsa-utils \
-      i2c-tools ldd tcpdump devmem2 \
+      i2c-tools ldd tcpdump devmem2 ethtool \
     "
     CORE_IMAGE_EXTRA_INSTALL += "udev-extraconf lsb-release"
     CORE_IMAGE_EXTRA_INSTALL:append:qoriq = " udev-rules-qoriq"
